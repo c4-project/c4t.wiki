@@ -43,3 +43,5 @@ When using `act-tester` with the `act` fuzzer, the resulting testcases are often
 ====
 This currently requires `act.conf` to be in the current working directory.
 ====
+
+This currently outputs the minified trace as `./trace.mini` and a reconstituted litmus file as `./trace.mini.litmus`.  This is subject to change.
