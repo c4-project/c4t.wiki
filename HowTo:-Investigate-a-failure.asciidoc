@@ -21,6 +21,15 @@ To get a summary of every compilation in the plan that failed:
 
 Other flags can add more information: for example, `-C` adds compiler summaries, while `-P` adds plan stage timing.
 
+= Replaying the invoke stage
+
+[NOTE]
+====
+See https://github.com/MattWindsor91/act-tester/issues/59[issue#59].
+====
+
+To check for reproducibility, you can _theoretically_ replay the invoke stage of the plan (`act-tester-invoke plan.json.gz`).  At time of writing, you will need to edit the plan to remove the previous invoke's results.
+
 = Bisecting the test case
 
 [NOTE]
