@@ -23,12 +23,8 @@ Other flags can add more information: for example, `-C` adds compiler summaries,
 
 = Replaying the invoke stage
 
-[NOTE]
-====
-See https://github.com/MattWindsor91/act-tester/issues/59[issue#59].
-====
-
-To check for reproducibility, you can _theoretically_ replay the invoke stage of the plan (`act-tester-invoke plan.json.gz`).  At time of writing, you will need to edit the plan to remove the previous invoke's results.
+To check for reproducibility, you can replay the invoke stage of the plan with `act-tester-invoke -f plan.json.gz`;
+`-f` tells the tester that it should _force_ a repeat of the stage.
 
 = Bisecting the test case
 
@@ -47,10 +43,5 @@ When using `act-tester` with the `act` fuzzer, the resulting testcases are often
  tar xf $NAME-OF-FAILING-TESTCASE.tar.gz
  cd $NAME-OF-FAILING-TESTCASE
  $PATH-TO-ACT-BASH/bisect -m $MACHINE -c $COMPILER [-O $OPT-LEVEL] [-M $MACHINE-OPT] fuzz.trace orig.litmus
-
-[WARNING]
-====
-This currently requires `act.conf` to be in the current working directory.
-====
 
 This currently outputs the minified trace as `./trace.mini` and a reconstituted litmus file as `./trace.mini.litmus`.  This is subject to change.
